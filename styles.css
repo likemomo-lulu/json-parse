@@ -9,7 +9,7 @@
   --accent-deep: #09594a;
   --warn: #b15522;
   --danger: #b42318;
-  --code-bg: #ffffff;
+  --code-bg: transparent;
   --code-ink: #26312d;
   --json-key: #315f54;
   --json-string: #278447;
