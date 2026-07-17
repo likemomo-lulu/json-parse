@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>日志 JSON 解码器</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="app-header">
+        <div>
+          <h1>日志 JSON 解码器</h1>
+        </div>
+        <div class="header-actions" aria-label="快捷操作">
+          <button class="ghost-button" type="button" id="loadSample">载入示例</button>
+          <button class="primary-button" type="button" id="parseNow">解析</button>
+        </div>
+      </header>
+
+      <section class="workspace" aria-label="JSON 解析工作区">
+        <div class="panel input-panel">
+          <div class="panel-head">
+            <div>
+              <p class="panel-kicker">Input</p>
+              <h2>原始字符串</h2>
+            </div>
+            <button class="icon-button" type="button" id="clearInput" title="清空输入" aria-label="清空输入">×</button>
+          </div>
+          <textarea
+            id="sourceInput"
+            spellcheck="false"
+            placeholder='粘贴 {\"inquireOrderId\":\"...\"} 或 "{\"inquireOrderId\":\"...\"}"'
+            aria-label="原始转义 JSON 字符串"
+          ></textarea>
+          <div class="status-row">
+            <span id="inputStats">0 字符</span>
+            <span id="parseStatus" class="status idle">等待输入</span>
+          </div>
+        </div>
+
+        <div class="panel output-panel">
+          <div class="panel-head">
+            <div>
+              <p class="panel-kicker">Output</p>
+              <h2>格式化结果</h2>
+            </div>
+            <label class="switch" title="开启后会隐藏手机号、联系人、证件号等敏感字段">
+              <input type="checkbox" id="maskToggle" />
+              <span>脱敏</span>
+            </label>
+          </div>
+          <pre id="output" tabindex="0" aria-label="格式化 JSON 输出"><code>解析成功后会显示格式化 JSON</code></pre>
+          <div class="button-row">
+            <button class="primary-button" type="button" id="copyPretty">一键复制格式化</button>
+            <button type="button" id="copyCompact">复制压缩</button>
+            <button type="button" id="copyJsObject">复制 JS 对象</button>
+            <button type="button" id="copyTsType">复制 TS 类型</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="./app.js"></script>
+  </body>
+</html>
